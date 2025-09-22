@@ -46,7 +46,7 @@ public class MedicoController {
                     null,
                     "Nâo foi encontrado registro para o código " + id);
         } else {
-            GenericDAO dao = new PacienteDAO();
+            GenericDAO dao = new MedicoDAO();
             dao.delete(id);
             JOptionPane.showMessageDialog(
                     null,
