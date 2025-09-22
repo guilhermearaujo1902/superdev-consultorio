@@ -1,3 +1,5 @@
+package controller;
+
 import DAO.GenericDAO;
 import DAO.PacienteDAO;
 import model.Paciente;
