@@ -11,6 +11,10 @@ public class Medico extends Pessoa {
 
     public Medico() {}
 
+    public Medico(int id) {
+        this.setId(id);
+    }
+
     public int getCrm() {
         return crm;
     }

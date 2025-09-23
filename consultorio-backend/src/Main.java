@@ -1,9 +1,15 @@
+import DAO.ConsultaDAO;
+import controller.ConsultaController;
 import controller.MedicoController;
 import controller.PacienteController;
+import model.Consulta;
 import model.Medico;
 import model.Paciente;
 
 import javax.swing.*;
+import java.time.LocalDate;
+import java.sql.Date;
+import java.time.Month;
 import java.util.List;
 
 public class Main {
@@ -11,6 +17,7 @@ public class Main {
 
         PacienteController pacienteController = new PacienteController();
         MedicoController medicoController = new MedicoController();
+        ConsultaController consultaController = new ConsultaController();
 
         StringBuilder menuInicial = new StringBuilder();
         menuInicial.append("*** Menu Inicial do Sistema ***\n");
@@ -123,6 +130,7 @@ public class Main {
                     menuMedico.append("\n[3] Excluir");
                     menuMedico.append("\n[4] Buscar todos");
                     menuMedico.append("\n[5] Buscar por ID");
+                    menuMedico.append("\n[6] Buscar pacientes");
                     menuMedico.append("\n[0] Menu Inicial");
 
                     int opmenuMedico;
@@ -198,6 +206,10 @@ public class Main {
                                     );
                                 }
                                 break;
+                            case 6:
+                                int idMedico = Integer.parseInt(JOptionPane.showInputDialog("Digite o código do médico"));
+                                consultaController.imprimirListaPacientesPorMedico(idMedico);
+                                break;
                             case 0:
                                 break;
                             default:
@@ -208,6 +220,78 @@ public class Main {
 
                     break;
                 case 3:
+                    StringBuilder menuConsulta = new StringBuilder();
+                    menuConsulta.append("\n");
+                    menuConsulta.append("\n[1] Realizar nova");
+                    menuConsulta.append("\n[2] Cancelar");
+                    menuConsulta.append("\n[0] Menu Inicial");
+
+                    int opmenuConsulta;
+                    do {
+                        opmenuConsulta = Integer.parseInt(JOptionPane.showInputDialog(menuConsulta));
+
+                        switch (opmenuConsulta) {
+                            case 1:
+
+                                // Obtendo o código do médico
+                                StringBuilder impressaoListaMedico = new StringBuilder();
+                                impressaoListaMedico.append("*** Lista de Médicos ***\n");
+                                impressaoListaMedico.append("\nCódigo ");
+                                impressaoListaMedico.append(" Nome ");
+                                impressaoListaMedico.append(" Convenio ");
+
+                                List<Medico> medicoList = medicoController.getAll();
+                                for (Medico medico : medicoList) {
+                                    impressaoListaMedico.append("\n");
+                                    impressaoListaMedico.append(medico.getId()).append(" ");
+                                    impressaoListaMedico.append(medico.getNome()).append(" ");
+                                    impressaoListaMedico.append(medico.getConvenio());
+                                }
+
+                                impressaoListaMedico.append("\nEscolha um médico:");
+
+                                int idMedico = Integer.parseInt(JOptionPane.showInputDialog(impressaoListaMedico));
+
+
+                                // Obtendo o código do paciente
+                                StringBuilder impressaoListaPaciente = new StringBuilder();
+                                impressaoListaPaciente.append("*** Lista de Pacientes ***\n");
+                                impressaoListaPaciente.append("\nCódigo ");
+                                impressaoListaPaciente.append(" Nome ");
+                                impressaoListaPaciente.append(" Convenio ");
+
+                                List<Paciente> pacienteList = pacienteController.getAll();
+                                for (Paciente paciente : pacienteList) {
+                                    impressaoListaPaciente.append("\n");
+                                    impressaoListaPaciente.append(paciente.getId()).append(" ");
+                                    impressaoListaPaciente.append(paciente.getNome()).append(" ");
+                                    impressaoListaPaciente.append(paciente.getConvenio());
+                                }
+
+                                impressaoListaPaciente.append("\nEscolha um paciente:");
+
+                                int idPaciente = Integer.parseInt(JOptionPane.showInputDialog(impressaoListaPaciente));
+
+                                // Ajustar para pedir pro usuário um mês e um dia
+                                LocalDate localDate = LocalDate.of(2025, Month.OCTOBER, 3);
+                                Date sqlDate = Date.valueOf(localDate);
+
+                                Consulta novaConsulta = new Consulta();
+                                novaConsulta.setMedico(new Medico(idMedico));
+                                novaConsulta.setPaciente(new Paciente(idPaciente));
+                                novaConsulta.setData(sqlDate);
+
+                                consultaController.realizar(novaConsulta);
+                                break;
+                            case 2:
+                                break;
+                            case 0:
+                                break;
+                            default:
+                                JOptionPane.showMessageDialog(null, "Opção inválida!");
+                        }
+
+                    } while (opmenuConsulta != 0);
                     break;
                 case 0:
                     JOptionPane.showMessageDialog(null, "Saindo do sistema ...");

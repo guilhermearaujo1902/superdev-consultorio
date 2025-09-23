@@ -7,6 +7,10 @@ public class Paciente extends Pessoa {
 
     public Paciente() {}
 
+    public Paciente(int id) {
+        this.setId(id);
+    }
+
     public String getTipoSanguineo() {
         return tipoSanguineo;
     }
